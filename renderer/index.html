@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; script-src 'self'; connect-src 'self'; frame-src https:;" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Isolated Browser</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #0b0b0f; color: #e6e6e6; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+      .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+      .sidebar { border-right: 1px solid #1c1c22; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+      .toolbar { display: flex; gap: 8px; }
+      button { background: #1a1a20; color: #e6e6e6; border: 1px solid #2a2a32; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+      button:hover { background: #22222a; }
+      .list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+      .item { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 6px; padding: 8px; border-radius: 8px; }
+      .item.active { background: #16161c; border: 1px solid #2a2a32; }
+      .item .title { font-weight: 600; }
+      input.url { width: 100%; background: #0e0e14; border: 1px solid #2a2a32; color: #e6e6e6; border-radius: 6px; padding: 6px 8px; }
+      .content { background: #0b0b0f; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="sidebar">
+        <div class="toolbar">
+          <button id="btn-add">新增窗口</button>
+          <button id="btn-clear">清除存储</button>
+        </div>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="content"></div>
+    </div>
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

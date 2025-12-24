@@ -1,0 +1,49 @@
+{
+  "name": "isolated-browser",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "main": "electron/main.js",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "electron-store": "^11.0.2",
+    "uuid": "^13.0.0"
+  },
+  "scripts": {
+    "dev": "bunx electron .",
+    "start": "electron .",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.example.isolatedbrowser",
+    "productName": "Isolated Browser",
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "IsolatedBrowser-${version}-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
